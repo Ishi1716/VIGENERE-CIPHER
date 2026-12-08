@@ -30,7 +30,32 @@ STEP-8: Repeat the above steps to generate the entire cipher text.
 
 
 ## PROGRAM
+```
+#include <stdio.h>
+#include <string.h>
+#include <ctype.h>
+int main () {
+ char text[100], key[100];
+ int i, j = 0;
+ printf("Enter plain text: ");
+ scanf("%s", text);
+ printf("Enter key: ");
+ scanf("%s", key);
+ printf("Cipher text: ");
+ for (i = 0; text[i] != '\0'; i++) {
+ printf("%c", (toupper(text[i]) - 'A' +
+ toupper(key[j]) - 'A') % 26 + 'A');
+ j = (j + 1) % strlen(key);
+ }
+ return 0;
+}
+```
 
 ## OUTPUT
 
+<img width="689" height="448" alt="image" src="https://github.com/user-attachments/assets/0e135551-3029-4584-a65d-8f5f036a1135" />
+
+
 ## RESULT
+
+The program is executed successfully
